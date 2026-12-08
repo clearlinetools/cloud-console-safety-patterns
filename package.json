@@ -1,0 +1,24 @@
+{
+  "name": "@clearlinetools/cloud-console-safety-patterns",
+  "version": "1.0.0",
+  "description": "Local-only browser matching primitives for cloud production consoles (AWS, GCP, Azure, Cloudflare).",
+  "type": "module",
+  "main": "src/index.mjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "aws-console",
+    "chrome-extension",
+    "manifest-v3",
+    "devops",
+    "sre",
+    "cloud-security"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/clearlinetools/cloud-console-safety-patterns.git"
+  },
+  "homepage": "https://clearlinetools.github.io/blog/aws-console-prod-guard-mv3.html"
+}
