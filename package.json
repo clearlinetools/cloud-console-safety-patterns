@@ -5,7 +5,8 @@
   "type": "module",
   "main": "src/index.mjs",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "examples": "node examples/first-click.mjs"
   },
   "keywords": [
     "aws-console",

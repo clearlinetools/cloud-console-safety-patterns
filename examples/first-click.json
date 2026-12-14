@@ -1,0 +1,42 @@
+{
+  "accounts": [
+    {"pattern":"123456789012","subject":"Account ID 1234-5678-9012","match":true},
+    {"pattern":"1234 5678 9012","subject":"123456789012","match":true},
+    {"pattern":"1234-5678-9012","subject":"Account 1234 5678 9012","match":true},
+    {"pattern":"123456789012","subject":"Account 1234-5678-9013","match":false},
+    {"pattern":"123456789012","subject":"Order 1234567890123","match":false},
+    {"pattern":"123456789012","subject":"Order 0123456789012","match":false},
+    {"pattern":"123456789012","subject":"Account 1234-56789012","match":true},
+    {"pattern":"123456789012","subject":"1234-5678-9010 / 1234 5678 9012","match":true},
+    {"pattern":"prod-billing","subject":"Org PROD-BILLING","match":true},
+    {"pattern":"prod","subject":"Account nonprod","match":true},
+    {"pattern":"prod-billing","subject":"Account billing-dev","match":false},
+    {"pattern":"","subject":"Account 123456789012","match":false}
+  ],
+  "buttons": [
+    {"label":"Delete bucket","match":true},
+    {"label":"Terminate instances (2)","match":true},
+    {"label":"Save changes","match":false},
+    {"label":"Remove","match":true},
+    {"label":"Remove role","match":false},
+    {"label":"Delete (3)","match":true},
+    {"label":"Delete uploads (preview)","match":true},
+    {"label":"  DeLeTe\n   stack  ","match":true},
+    {"label":"Terminate instance","match":true},
+    {"label":"Delete selected database snapshots","match":true},
+    {"label":"Delete all selected database snapshots","match":false},
+    {"label":"Empty bucket","match":true},
+    {"label":"Stop instance","match":false},
+    {"label":"Create bucket","match":false},
+    {"label":"Purge cache","match":true},
+    {"label":"Drop table","match":true},
+    {"label":"Destroy","match":true},
+    {"label":"Delete (1) (region)","match":true},
+    {"label":"Review and delete","match":false},
+    {"label":"Delete!","match":false},
+    {"label":"削除","match":false},
+    {"label":"","match":false},
+    {"label":"Reset password","match":false},
+    {"label":"Permanently delete","match":false}
+  ]
+}

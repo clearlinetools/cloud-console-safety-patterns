@@ -28,6 +28,7 @@ const FIXED_DESTRUCTIVE_PHRASES = new Set([
   "delete zone",
   "delete project",
   "delete resource group",
+  "remove",
   "destroy",
   "purge everything",
   "purge cache"
@@ -87,15 +88,17 @@ export function matchesProductionPattern(pattern, subject) {
 }
 
 /**
- * Normalize a button label (collapse whitespace, strip trailing counts like "Delete (3)")
- * and check whether it represents a destructive action.
+ * Test the first click's English text. Parenthetical counts and hints are
+ * ignored. The caller still needs to verify the console, account and target.
  */
 export function isDestructiveButtonLabel(label) {
   const cleaned = String(label ?? "")
     .trim()
-    .replace(/\s*\(\s*\d+\s*\)\s*$/, "")
+    .toLowerCase()
+    .replace(/\s*\(\d+\)$/, "")
+    .replace(/\([^)]*\)/g, " ")
     .replace(/\s+/g, " ")
-    .toLowerCase();
+    .trim();
 
   if (!cleaned) return false;
   if (FIXED_DESTRUCTIVE_PHRASES.has(cleaned)) return true;

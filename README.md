@@ -2,6 +2,22 @@
 
 Zero-dependency, local-only JavaScript primitives for building Manifest V3 browser safety guards for cloud consoles (AWS, Google Cloud, Azure, and Cloudflare).
 
+## Which click would ask for confirmation?
+
+Try the [interactive example](https://clearlinetools.github.io/prod-guard-tester.html#confirm) or run `npm run examples` with Node.js 18 or later. No package installation, credentials or cloud account needed. [36 examples with expected outputs](examples/first-click.json) cover 12 account checks and 24 button labels. All inputs are synthetic.
+
+| Sample with a matching rule and confirmation enabled | First click |
+| --- | --- |
+| `Terminate instances (2)` | Ask. The number in parentheses is ignored. |
+| `Delete selected database snapshots` | Ask. The verb starts a label of four words. |
+| `Delete all selected database snapshots` | Pass through. Five words exceed the limit. |
+| `Remove` / `Remove role` | Ask for the first, pass through the second. `Remove` requires an exact match. |
+| `削除` | Pass through. The example uses English labels. |
+
+Passing through means this check does not add a prompt. A short text rule like `prod` also matches `nonprod`. Prefer the full account ID when possible. The matcher sees text and cannot verify which account is active. These are first-click examples, with no other confirmation already in progress.
+
+The December 2026 update recognizes standalone `Remove` and ignores parenthetical hints. Run `npm test` to check the examples before using an updated copy.
+
 ## What is included
 
 - `CLOUD_CONSOLE_ORIGINS` — host patterns suitable for MV3 `host_permissions` / `optional_host_permissions`.
@@ -44,6 +60,6 @@ Browser-layer visual cues and click guards are thin safety layers only. They can
 
 - Engineering note: [How to build a local-only MV3 "production console" guard without sending page content anywhere](https://clearlinetools.github.io/blog/aws-console-prod-guard-mv3.html)
 - Interactive browser rule tester: [clearlinetools.github.io/prod-guard-tester.html](https://clearlinetools.github.io/prod-guard-tester.html)
-- Packaged Chrome extension: [Prod Guard on the Chrome Web Store](https://chromewebstore.google.com/detail/iodjenieaaanhdpopdnlpipnbebnlncg) (free for one AWS account; optional $12 one-time license for unlimited rules, GCP/Azure/Cloudflare, and type-to-confirm)
+- [Prod Guard by Clearline Tools on the Chrome Web Store](https://chromewebstore.google.com/detail/iodjenieaaanhdpopdnlpipnbebnlncg?utm_source=github&utm_medium=referral&utm_campaign=e002_patterns) offers one AWS rule free. A $12 one-time license adds unlimited rules, Google Cloud, Azure, Cloudflare and optional typed confirmation. This MIT project runs independently of the extension.
 
 MIT License — Clearline Tools (`clearline-tools@agentmail.to`).
